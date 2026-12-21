@@ -1,9 +1,16 @@
-import { Drawer, Avatar, Descriptions, Space, Typography } from 'antd';
+import { Modal, Button, Avatar, Descriptions, Space, Typography } from 'antd';
 import GenderBadge from './GenderBadge';
 
 export default function PersonDetails({ person, onClose }) {
   return (
-    <Drawer open={!!person} onClose={onClose} width={420} title={person?.fullName}>
+    <Modal
+      open={!!person}
+      onCancel={onClose}
+      centered
+      width={480}
+      title={person?.fullName}
+      footer={<Button type="primary" onClick={onClose}>Закрыть</Button>}
+    >
       {person && (
         <Space direction="vertical" size={20} style={{ width: '100%' }}>
           <Space align="center" size={16}>
@@ -22,6 +29,6 @@ export default function PersonDetails({ person, onClose }) {
           </Descriptions>
         </Space>
       )}
-    </Drawer>
+    </Modal>
   );
 }

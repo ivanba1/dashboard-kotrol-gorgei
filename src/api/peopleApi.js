@@ -1,6 +1,13 @@
-export const PEOPLE_API_URL = 'https://randomuser.me/api/?results=100';
+const API_VERSION = '1.4';
+const SEED = 'my-people-100';
+const COUNT = 100;
+const NATIONALITIES = ['us', 'ca', 'de', 'gb', 'fr', 'es'];
 
-const toPerson = (raw) => {
+export const PEOPLE_API_URL =
+  `https://randomuser.me/api/${API_VERSION}/?results=${COUNT}` +
+  `&seed=${SEED}&nat=${NATIONALITIES.join(',')}&exc=id,nat&noinfo`;
+
+export const toPerson = (raw) => {
   const { location: loc } = raw;
   return {
     id: raw.login.uuid,
@@ -21,6 +28,7 @@ const toPerson = (raw) => {
 export async function loadPeople() {
   const response = await fetch(PEOPLE_API_URL);
   if (!response.ok) throw new Error(`Ошибка запроса: ${response.status}`);
-  const { results } = await response.json();
-  return results.map(toPerson);
+  const data = await response.json();
+  if (data.error) throw new Error(data.error);
+  return data.results.map(toPerson);
 }
